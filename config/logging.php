@@ -135,6 +135,36 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
+        'new_record' => [
+            'driver' => 'daily',
+            'name' => 'NEW-RECORD',
+            'path' => storage_path('logs/new-record.log'),
+            'level' => 'notice',
+            'days' => 7,
+            'formatter' => Monolog\Formatter\LineFormatter::class,
+            'formmatter_with' => [
+                'format' => "[%datetime%] %channel%.%level_name%: %message% \n %context% %extra%\n",
+                'dateFormat' => 'Y-m-d H:i:s',
+                'allowLineLineBreaks' => true,
+                'ignoreEmptyContextAndExtra' => true,
+            ],
+        ],
+
+        'update_record' => [
+            'driver' => 'daily',
+            'name' => 'UPDATE-RECORD',
+            'path' => storage_path('logs/update-record.log'),
+            'level' => 'notice',
+            'days' => 7,
+            'formatter' => Monolog\Formatter\LineFormatter::class,
+            'formatter_with' =>  [
+                'format' => "[%datetime%] %channel%.%level_name%: %message% \n %context% %extra%\n",
+                'dateFormat' => 'Y-m-d H:i:s',
+                'allowLineLineBreaks' => true,
+                'ignoreEmptyContextAndExtra' => true,
+            ],
+        ]
+
     ],
 
 ];
