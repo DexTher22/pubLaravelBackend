@@ -21,9 +21,7 @@ class DrinkTest extends TestCase {
         $response->assertOk();
         $this->assertDatabaseHas('drinks', [
             'id' => $drinks[0]->id,
-            'name' => $drinks[0]->name,
-
-
+            'name' => $drinks[0]->name
         ]);
 
         $this->assertDatabaseCount('drinks',3);
@@ -40,5 +38,31 @@ class DrinkTest extends TestCase {
                 ]
             ],
         ]);
+    }
+
+    public function test_return_single_drink_successfully() {
+
+        $drink = Drink::factory()->create();
+        $response = $this->getJson('api/drinks/'.$drink->id);
+
+        $response->assertOk();
+        $this->assertDatabaseHas('drinks', [
+            'id' => $drink->id,
+            'name' => $drink->name
+        ]);
+
+        $response->assertJsonCount(6, 'data');
+        // $response->dump();
+        $response->assertJsonStructure([
+            'data' => [
+                    'id',
+                    'name',
+                    'amount',
+                    'price',
+                    'type',
+                    'package'
+            ]
+        ]);
+
     }
 }
