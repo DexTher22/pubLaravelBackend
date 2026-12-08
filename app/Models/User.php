@@ -23,6 +23,11 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+    public function profile() {
+        
+        return $this->belongsTo(Profile::class);
+    }
     protected function casts(): array
     {
         return [

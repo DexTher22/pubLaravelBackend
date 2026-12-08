@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('full_name', 50);
             $table->string('phone_number', 15);
             $table->string('address', 100);
+            $table->foreignId('user_id');
             $table->timestamps();
         });
     }
