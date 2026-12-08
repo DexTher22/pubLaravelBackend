@@ -5,7 +5,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\api\DrinkController;
 use App\Http\Controllers\api\PackageController;
 use App\Http\Controllers\api\TypeController;
+use App\Http\Controllers\api\RegisterController;
 
+
+//User
+
+Route::post('/register', [RegisterController::class, 'register']);
 // Italok
 Route::get( "/drinks", [ DrinkController::class, "getDrinks" ]);
 Route::get( "/drinks/{drink}", [ DrinkController::class, "getDrink" ]);

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class RegisterRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +24,16 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => ['required', 'alpha_num', 'max:10', 'min:3', 'unique:users'],
+            'email' => ['required', 'email', 'unique:users'],
+            'password' => ['required', 'confirmed',
+                            Password::min(4)
+                                    ->mixedCase()
+                                    ->numbers()
+                                    ->symbols()],
+            'full_name' => ['required', 'string', 'max:50'],
+            'phone_number' => ['required', 'string', 'max:15'],
+            'address'=> ['required', 'string', 'max:100']
         ];
     }
 }
