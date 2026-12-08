@@ -95,11 +95,18 @@ class DrinkTest extends TestCase {
 
     }
 
-    public function test_try_update_drink_with_not_exists_id() {
+    public function test_try_update_drink_with_none_existent_id() {
 
         $payload = $this->createTestDrink(false);
         $response = $this->putJson('api/drinks/'.'50', $payload);
         $response->assertNotFound();
+        $this->assertDatabaseCount('drinks',0);
+    }
+
+    public function test_delete_drink_data_successfully() {
+        $drink = $this->createTestDrink(true);
+        $response = $this->deleteJson('api/drinks/'. $drink->id);
+        $response->assertOk();
         $this->assertDatabaseCount('drinks',0);
     }
 
