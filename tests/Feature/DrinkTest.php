@@ -74,14 +74,36 @@ class DrinkTest extends TestCase {
         $response = $this->postJson('api/drinks', $payload);
 
         $response->assertCreated();
-        $response->dump();
+        // $response->dump();
         $this->assertDatabaseHas('drinks', [
             'name' => 'Rumos tea'
+        ]);
+    }
+
+    public function test_update_drink_data_successfully() {
+
+        $drink = $this->createTestDrink(true);
+        $updateDrink = $this->modifyDrink($drink);
+
+        $response = $this->putJson('api/drinks/'.$drink->id, $updateDrink);
+        $response->assertOk();
+        $response->dump();
+        $this->assertDatabaseHas('drinks', [
+            'name' => 'Rumos tea',
+            'type_id' => $updateDrink['type_id'],
         ]);
 
     }
 
-    private function createTestDrink(bool $persist = true): array {
+    public function test_try_update_drink_with_not_exists_id() {
+
+        $payload = $this->createTestDrink(false);
+        $response = $this->putJson('api/drinks/'.'50', $payload);
+        $response->assertNotFound();
+        $this->assertDatabaseCount('drinks',0);
+    }
+
+    private function createTestDrink(bool $persist = true): Drink|array {
 
         if($persist) {
 
@@ -90,6 +112,7 @@ class DrinkTest extends TestCase {
                 'name' => 'Rumos tea',
                 'amount' => 15,
                 'price' => 100,
+                
             ]);
             
         }
@@ -113,8 +136,9 @@ class DrinkTest extends TestCase {
             'name' => $drink->name,
             'amount' => $drink->amount,
             'price' => $drink->price,
+            'type' => $type->type,
             'type_id' => $type->id,
-            'package_id' => $drink->package_id, 
+            'package' => $drink->package->package, 
         ];
     }
 }
