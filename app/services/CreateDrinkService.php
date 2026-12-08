@@ -19,7 +19,7 @@ class CreateDrinkService {
         $drink->type_id = $this->typeService->getId( $validated[ "type" ]);
         $drink->package_id = $this->packageService->getId( $validated[ "package" ]);
         
-        // $drink->save();
+        $drink->save();
 
         Log::channel('new_record')->notice('Adatfelvétel:', $drink->toArray());
 
@@ -35,7 +35,7 @@ class CreateDrinkService {
         $drink->type_id = $this->typeService->getId( $validated[ "type" ]);
         $drink->package_id = $this->packageService->getId( $validated[ "package" ]);
         
-        // $drink->save();
+        $drink->save();
 
         Log::channel('update_record')->notice('Adatmódosítás:', $drink->toArray());
 

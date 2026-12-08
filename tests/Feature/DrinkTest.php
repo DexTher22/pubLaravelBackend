@@ -7,6 +7,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 use App\Models\Drink;
+use App\Models\Type;
+use App\Models\Package;
 
 
 class DrinkTest extends TestCase {
@@ -52,7 +54,7 @@ class DrinkTest extends TestCase {
         ]);
 
         $response->assertJsonCount(6, 'data');
-        // $response->dump();
+        // $response->dump();  kiírja az adatait
         $response->assertJsonStructure([
             'data' => [
                     'id',
@@ -64,5 +66,55 @@ class DrinkTest extends TestCase {
             ]
         ]);
 
+    }
+
+    public function test_create_new_drink_successfully() {
+
+        $payload = $this->createTestDrink(false);
+        $response = $this->postJson('api/drinks', $payload);
+
+        $response->assertCreated();
+        $response->dump();
+        $this->assertDatabaseHas('drinks', [
+            'name' => 'Rumos tea'
+        ]);
+
+    }
+
+    private function createTestDrink(bool $persist = true): array {
+
+        if($persist) {
+
+            return Drink::factory()->create([
+                
+                'name' => 'Rumos tea',
+                'amount' => 15,
+                'price' => 100,
+            ]);
+            
+        }
+        $type = Type::factory()->create();
+        $package = Package::factory()->create();
+
+        return [
+            'name' => 'Rumos tea',
+            'amount' => 15,
+            'price' => 200,
+            'type' => $type->type,
+            'package' => $package->package,
+        ];
+    }
+
+    private function modifyDrink(Drink $drink) {
+
+        $type = Type::factory()->create(['type' => 'Kotyvalék']);
+
+        return [
+            'name' => $drink->name,
+            'amount' => $drink->amount,
+            'price' => $drink->price,
+            'type_id' => $type->id,
+            'package_id' => $drink->package_id, 
+        ];
     }
 }
